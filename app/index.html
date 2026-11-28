@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142c35">
+  <title>Hearth Ledger — household budget</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="refinements.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Hearth Ledger home"><span class="brand-mark">✳</span><span>hearth<span class="brand-light">ledger</span><small>HOME FINANCES, MADE CLEAR</small></span></a>
+      <div class="nav-label">YOUR SPACE</div>
+      <nav aria-label="Main navigation">
+        <a href="#overview" data-route="overview"><span aria-hidden="true">◫</span> Overview</a>
+        <a href="#transactions" data-route="transactions"><span aria-hidden="true">⇄</span> Transactions</a>
+        <a href="#budgets" data-route="budgets"><span aria-hidden="true">◷</span> Budgets</a>
+        <a href="#goals" data-route="goals"><span aria-hidden="true">◇</span> Goals</a>
+      </nav>
+      <div class="sidebar-foot"><span class="avatar">H</span><span><strong>My household</strong><small>Personal workspace</small></span><span class="foot-dots">···</span></div>
+    </aside>
+    <main id="main-content" tabindex="-1">
+      <header class="topbar"><span>YOUR HOUSEHOLD <b>/</b> <span id="crumb">OVERVIEW</span></span><span class="local"><i></i> Saved on this device</span></header>
+      <div class="content">
+        <div id="save-error" class="error global-error" role="alert" hidden></div>
+        <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
+        <section id="overview" class="view">
+          <div class="page-heading"><div><div class="eyebrow">THE BIG PICTURE <span aria-hidden="true">✳</span></div><h1>Monthly overview<span class="period" aria-hidden="true">.</span></h1><p>A little look at where your money is going. Your ledger starts with example transactions.</p></div><div class="month-pill"><span aria-hidden="true">▦</span> This month</div></div>
+          <div class="overview-grid">
+            <article class="hero card"><div class="hero-top"><span>YOUR MONTHLY PICTURE</span><span class="hero-spark">✳</span></div><p class="hero-label">Left after spending</p><div class="hero-amount" id="remaining">$0</div><p class="hero-caption">Income minus expenses this month</p><div class="hero-divider"></div><div class="hero-bottom"><div><span class="round-icon">↙</span><span><small>Income</small><strong id="income">$0</strong></span></div><div><span class="round-icon expense-icon">↗</span><span><small>Expenses</small><strong id="expenses">$0</strong></span></div></div><div class="hero-decoration">✳</div></article>
+            <article class="card spending"><div class="card-heading"><div><span class="section-kicker">WHERE IT GOES</span><h2>Spending breakdown</h2></div><a href="#budgets" class="text-link">View budgets ↗</a></div><div class="spending-content"><div class="donut-wrap"><div id="donut" class="donut"><div><small>TOTAL SPENT</small><strong id="donut-total">$0</strong></div></div></div><div id="breakdown" class="legend"></div></div></article>
+          </div>
+          <div class="lower-grid"><article class="card activity"><div class="card-heading"><div><span class="section-kicker">THE LATEST</span><h2>Recent activity</h2></div><a href="#transactions" class="text-link">All transactions <span>→</span></a></div><div id="recent"></div></article><article class="card budget-preview"><div class="card-heading"><div><span class="section-kicker">STAYING ON TRACK</span><h2>Budget snapshot</h2></div><a href="#budgets" class="text-link">View all ↗</a></div><div id="budget-snapshot"></div><div class="tip"><span>✳</span><p><strong>Small steps add up.</strong><br>Make space for what matters most.</p></div></article></div>
+        </section>
+        <section id="transactions" class="view" hidden>
+          <div class="page-heading">
+            <div><div class="eyebrow">THE DETAILS <span aria-hidden="true">✳</span></div><h1>Transactions<span class="period" aria-hidden="true">.</span></h1><p>Every little in and out, all in one place.</p></div>
+            <button class="primary" id="open-transaction"><span aria-hidden="true">＋ &nbsp;</span>Add transaction</button>
+          </div>
+          <div class="card form-card" id="transaction-form-wrap" hidden>
+            <div class="card-heading"><div><span class="section-kicker">A NEW ENTRY</span><h2>Add transaction</h2></div><button class="quiet" id="close-transaction" type="button">Close <span aria-hidden="true">✕</span></button></div>
+            <form id="transaction-form">
+              <div class="form-grid">
+                <label>Description<input name="description" required maxlength="100" placeholder="e.g. Farmers market"></label>
+                <label>Amount<input name="amount" type="number" min="0.01" max="100000000" step="0.01" required placeholder="0.00"></label>
+                <label>Category<select name="category" id="transaction-category"></select></label>
+                <label>Date<input name="date" type="date" required></label>
+                <label>Type<select name="type"><option>Expense</option><option>Income</option></select></label>
+              </div>
+              <p class="error" id="transaction-error" role="alert"></p><button class="primary" type="submit">Save transaction</button>
+            </form>
+          </div>
+          <article class="card ledger">
+            <div class="card-heading"><div><span class="section-kicker">YOUR LEDGER</span><h2>All transactions</h2><p class="example-note">Your ledger starts with example transactions.</p></div><label class="search"><span aria-hidden="true">⌕</span><span class="sr-only">Search transactions</span><input id="search" type="search" placeholder="Search transactions"></label></div>
+            <div id="transaction-list"></div>
+          </article>
+        </section>
+        <section id="budgets" class="view" hidden><div class="page-heading"><div><div class="eyebrow">A PLAN FOR YOUR MONEY <span aria-hidden="true">✳</span></div><h1>Budgets<span class="period" aria-hidden="true">.</span></h1><p>Give your everyday spending a little direction.</p></div></div><div class="budget-layout"><article class="card"><div class="card-heading"><div><span class="section-kicker">MONTHLY CATEGORIES</span><h2>Your spending plan</h2></div></div><div id="budget-list"></div></article><article class="card edit-card"><span class="section-kicker">MAKE IT YOURS</span><h2>Adjust your limits</h2><p>Set a monthly amount that feels right for your household.</p><form id="budget-form"><div id="budget-fields"></div><p class="error" id="budget-error" role="alert"></p><button class="primary" type="submit">Save budget limits</button></form></article></div></section>
+        <section id="goals" class="view" hidden><div class="page-heading"><div><div class="eyebrow">LOOKING AHEAD <span aria-hidden="true">✳</span></div><h1>Goals<span class="period" aria-hidden="true">.</span></h1><p>Make room for the things you’re dreaming of.</p></div></div><div class="goal-layout"><article class="card goal-card"><div class="goal-icon" aria-hidden="true">✳</div><span class="section-kicker">YOUR SAVINGS GOAL</span><h2>Rainy day fund</h2><p>A little breathing room for whatever life brings.</p><div class="goal-amount"><strong id="goal-saved">$0</strong><span>of <span id="goal-target">$0</span> saved</span></div><div class="progress"><span id="goal-bar"></span></div><div class="goal-meta"><span id="goal-percent">0% saved</span><span id="goal-left"></span></div></article><article class="card edit-card"><span class="section-kicker">KEEP IT GROWING</span><h2>Record progress</h2><p>Added something to your savings? Celebrate the progress here.</p><form id="goal-form"><label>Amount added<input name="amount" type="number" min="0.01" max="100000000" step="0.01" required placeholder="0.00"></label><p class="error" id="goal-error" role="alert"></p><button class="primary" type="submit">Add to savings</button></form></article></div></section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+/* Legibility and interaction refinements for the original layout. */
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  top: 8px;
+  left: 8px;
+  transform: translateY(-160%);
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: #193740;
+  color: white;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.sidebar-foot {
+  margin-top: auto;
+}
+
+.save-status {
+  margin: 0;
+  color: #356453;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.save-status:not(:empty) {
+  margin-bottom: 16px;
+}
+
+.example-note {
+  margin: 8px 0 0;
+  color: #596e63;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.page-heading p,
+.edit-card > p,
+.goal-card > p,
+.transaction-details small,
+.goal-meta,
+.goal-amount span {
+  color: #60746a;
+}
+
+.section-kicker,
+.eyebrow,
+.nav-label,
+.topbar {
+  color: #637d70;
+}
+
+.text-link {
+  color: #3e705b;
+  font-size: 12px;
+}
+
+.budget-line span,
+.legend-row {
+  color: #5d7066;
+}
+
+@media (max-width: 600px) {
+  .sidebar nav a {
+    min-height: 44px;
+    font-size: 11px;
+  }
+
+  .page-heading p,
+  .transaction-details small,
+  .legend-row,
+  .budget-line,
+  .goal-meta {
+    font-size: 12px;
+  }
+
+  .ledger .card-heading {
+    flex-wrap: wrap;
+  }
+}
